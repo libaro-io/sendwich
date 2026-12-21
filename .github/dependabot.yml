@@ -1,0 +1,78 @@
+version: 2
+
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    allow:
+      - dependency-type: "all"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+    schedule:
+      interval: "daily"
+      time: "03:00"
+      timezone: "Europe/Brussels"
+    cooldown:
+      default-days: 5
+      semver-patch-days: 1
+    open-pull-requests-limit: 5
+    groups:
+      composer-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+      composer-security:
+        applies-to: security-updates
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    allow:
+      - dependency-type: "all"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+    schedule:
+      interval: "daily"
+      time: "03:00"
+      timezone: "Europe/Brussels"
+    cooldown:
+      default-days: 5
+      semver-patch-days: 1
+    open-pull-requests-limit: 5
+    groups:
+      vite:
+        patterns:
+          - "vite"
+          - "vite-plus"
+          - "@voidzero-dev/*"
+      vite-security:
+        applies-to: security-updates
+        patterns:
+          - "vite"
+          - "vite-plus"
+          - "@voidzero-dev/*"
+      npm-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+      npm-security:
+        applies-to: security-updates
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"

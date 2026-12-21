@@ -1,0 +1,16 @@
+name: dependabot
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  dependabot:
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]'
+      && github.event.pull_request.base.ref == 'develop'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: libaro-io/.github/.github/workflows/dependabot.yml@main
